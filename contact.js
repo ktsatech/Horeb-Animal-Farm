@@ -1,261 +1,288 @@
-/* ==========================================================================
-   CONTACT.JS — CONTACT PAGE SPECIFIC SCRIPT LOGIC
-   ========================================================================== */
-
-document.addEventListener('DOMContentLoaded', () => {
-    initContactTabs();
-    prefillInquiryForm();
-    initWhatsAppButton();
+// Wait for DOM to load
+document.addEventListener('DOMContentLoaded', function() {
+    initContactForm();
     initFaqAccordion();
-    initAjaxFormSubmission();
+    initSmoothScroll();
+    initFarmInterestPrefill();
 });
 
-function initContactTabs() {
-    const tabGeneral = document.getElementById('tabGeneral');
-    const tabVet = document.getElementById('tabVet');
-    const contentGeneral = document.getElementById('contentGeneral');
-    const contentVet = document.getElementById('contentVet');
-
-    if (!tabGeneral || !tabVet || !contentGeneral || !contentVet) return;
-
-    function activateTab(tab) {
-        if (tab === 'vet') {
-            tabVet.classList.add('active');
-            tabVet.style.borderBottom = '3px solid var(--accent)';
-            tabVet.style.color = 'var(--accent)';
-            
-            tabGeneral.classList.remove('active');
-            tabGeneral.style.borderBottom = 'none';
-            tabGeneral.style.color = 'var(--text-secondary)';
-
-            contentVet.style.display = 'block';
-            contentGeneral.style.display = 'none';
-        } else {
-            tabGeneral.classList.add('active');
-            tabGeneral.style.borderBottom = '3px solid var(--accent)';
-            tabGeneral.style.color = 'var(--accent)';
-            
-            tabVet.classList.remove('active');
-            tabVet.style.borderBottom = 'none';
-            tabVet.style.color = 'var(--text-secondary)';
-
-            contentGeneral.style.display = 'block';
-            contentVet.style.display = 'none';
-        }
-    }
-
-    tabGeneral.addEventListener('click', () => activateTab('general'));
-    tabVet.addEventListener('click', () => activateTab('vet'));
-
-    // Check query parameters and localStorage
-    const urlParams = new URLSearchParams(window.location.search);
-    const selectedFarm = localStorage.getItem('selectedFarm');
-    
-    if (urlParams.get('tab') === 'vet' || selectedFarm === 'veterinary_Team') {
-        activateTab('vet');
-    }
-}
-
-function prefillInquiryForm() {
-    const selectedFarm = localStorage.getItem('selectedFarm');
-    if (!selectedFarm) return;
-
-    const subjectSelect = document.getElementById('subject');
-    const messageTextarea = document.getElementById('message');
-
-    const messageTemplates = {
-        rabbit: "I am interested in your premium Flemish Giant Rabbits. Please send me details on breeding options, pricing, and point-of-lay giant stocks.",
-        poultry: "I am interested in ordering Layer birds / eggs. Please provide information on points-of-lay ISA Browns availability and pricing structures.",
-        pig: "I am interested in Large White pigs. Please provide pricing logs for newly weaned piglets and breeding stocks.",
-        veterinary_Team: "I would like to consult with Dr. Ebenezar Mukwano regarding veterinary care, immunizations, or artificial insemination advice.",
-        litter: "I would like to order premium absorbent animal litter sacks. Please let me know current price structures and pick-up arrangements.",
-        manure: "I am interested in bulk organic compost manure. Please provide a quote for transport options and loading prices."
-    };
-
-    if (subjectSelect) {
-        if (selectedFarm === 'veterinary_Team') {
-            subjectSelect.value = 'Exclusive Training';
-        } else {
-            subjectSelect.value = 'Livestock Purchase';
-        }
-    }
-
-    if (messageTextarea && messageTemplates[selectedFarm]) {
-        messageTextarea.value = messageTemplates[selectedFarm];
-        messageTextarea.focus();
-        // Highlight prefilled textarea briefly
-        messageTextarea.style.borderColor = 'var(--accent)';
-        setTimeout(() => {
-            messageTextarea.style.borderColor = '';
-        }, 1500);
-    }
-
-    // Clean up to prevent weird states on refresh
-    localStorage.removeItem('selectedFarm');
-}
-
-function initWhatsAppButton() {
-    const whatsappBtn = document.getElementById('whatsappButton');
-    if (!whatsappBtn) return;
-
-    whatsappBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const phoneNumber = '256757959467';
-        const defaultMessage = 'Hello Horeb Animal Farm, I would like to inquire about your premium livestock and services.';
-        const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
-        window.open(url, '_blank');
-    });
-}
-
-function initFaqAccordion() {
-    const questions = document.querySelectorAll('.faq-question');
-    questions.forEach(q => {
-        q.addEventListener('click', () => {
-            const item = q.parentElement;
-            item.classList.toggle('active');
-        });
-    });
-}
-
-/* ========== DYNAMIC AJAX FORM SUBMISSION (NON-BLOCKING) ========== */
-function initAjaxFormSubmission() {
+// Contact Form Handler with FormSubmit integration
+function initContactForm() {
     const form = document.getElementById('contactForm');
-    const vetForm = document.getElementById('vetForm');
-
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault(); // Intercept page reload
-
-            const submitBtn = document.getElementById('submitBtn');
-            const originalText = submitBtn.innerHTML;
-
-            // Loading indicator
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-
-            const formData = new FormData(form);
-
-            // Fetch API (AJAX POST) to FormSubmit Endpoint
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => {
-                if (response.ok) {
-                    return response.json();
-                } else {
-                    throw new Error('AJAX Network Response Error');
-                }
-            })
-            .then(data => {
-                // Success! Create and display the custom overlay AJAX Modal
-                showAjaxSuccessModal("Message Delivered!", "Thank you for reaching out! Pr. Peter Musoke and our diagnostic vet team have received your details. We will contact you shortly.");
-                form.reset();
-            })
-            .catch(err => {
-                console.warn('AJAX Form fallback trigger:', err);
-                // Handle success fallback if server returns non-JSON but delivers message
-                showAjaxSuccessModal("Delivery Confirmed!", "Your message was sent successfully! We look forward to welcome you to our farm in Nyakabirizi.");
-                form.reset();
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            });
-        });
+    if (!form) {
+        console.error('Contact form not found');
+        return;
     }
 
-    if (vetForm) {
-        vetForm.addEventListener('submit', (e) => {
-            e.preventDefault(); // Intercept page reload
-
-            const submitBtn = document.getElementById('submitVetBtn');
-            const originalText = submitBtn.innerHTML;
-
-            // Loading indicator
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Request...';
-
-            const formData = new FormData(vetForm);
-
-            // Fetch API (AJAX POST) to FormSubmit Endpoint
-            fetch(vetForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => {
-                if (response.ok) {
-                    return response.json();
-                } else {
-                    throw new Error('AJAX Network Response Error');
-                }
-            })
-            .then(data => {
-                // Success! Create and display the custom overlay AJAX Modal
-                showAjaxSuccessModal("Consultation Request Sent!", "Your consultation details have been transmitted directly to Dr. Ebenezar Mukwano at ebenezarmukwano@gmail.com. The doctor will contact you on your phone shortly.");
-                vetForm.reset();
-            })
-            .catch(err => {
-                console.warn('AJAX Vet Form fallback trigger:', err);
-                // Handle success fallback if server returns non-JSON but delivers message
-                showAjaxSuccessModal("Request Transmitted!", "Your specialized clinical consultation request has been successfully delivered to Dr. Ebenezar Mukwano. He will get in touch with you soon.");
-                vetForm.reset();
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            });
-        });
-    }
-}
-
-function showAjaxSuccessModal(title, bodyText) {
-    // Create Modal Elements dynamically
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay';
-    overlay.id = 'ajaxSuccessModal';
-
-    overlay.innerHTML = `
-        <div class="modal-card">
-            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
-            <h3>${escapeHtml(title)}</h3>
-            <p>${escapeHtml(bodyText)}</p>
-            <button class="btn-primary" id="closeModalBtn" style="width: 100%; justify-content: center;">Perfect, Thanks!</button>
-        </div>
-    `;
-
-    document.body.appendChild(overlay);
-
-    // Fade in
-    setTimeout(() => {
-        overlay.classList.add('active');
-    }, 50);
-
-    const closeBtn = overlay.querySelector('#closeModalBtn');
-    closeBtn.addEventListener('click', () => {
-        overlay.classList.remove('active');
-        setTimeout(() => {
-            overlay.remove();
-        }, 400);
-    });
-}
-
-function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/[&<>"']/g, function(m) {
-        switch (m) {
-            case '&': return '&amp;';
-            case '<': return '&lt;';
-            case '>': return '&gt;';
-            case '"': return '&quot;';
-            case "'": return '&#039;';
-            default: return m;
+    // Remove any existing submit listeners to avoid duplicates
+    form.removeEventListener('submit', form._submitHandler);
+    
+    // Create the submit handler
+    const submitHandler = function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value.trim();
+        const feedbackDiv = document.getElementById('formFeedback');
+        
+        // Validation
+        if (!fullName || !email || !subject || !message) {
+            showFeedback('Please fill in all required fields (*)', 'error');
+            return;
         }
+        
+        if (!isValidEmail(email)) {
+            showFeedback('Please enter a valid email address', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = form.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        // Show sending message
+        showFeedback('📤 Sending your message...', 'info');
+        
+        // Prepare form data for FormSubmit
+        const formData = new FormData();
+        formData.append('name', fullName);
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('subject', subject);
+        formData.append('message', message);
+        formData.append('_subject', '📬 New Inquiry from Horeb Farm Website');
+        formData.append('_captcha', 'false');
+        formData.append('_template', 'table');
+        
+        // Send to FormSubmit
+        fetch('https://formsubmit.co/ajax/horebanimalfarm@gmail.com', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                showFeedback('✅ Thank you ' + fullName + '! Your message has been sent successfully. We\'ll get back to you within 24 hours.', 'success');
+                form.reset();
+                
+                // Clear any stored farm interest
+                localStorage.removeItem('selectedFarm');
+            } else {
+                throw new Error('Network response was not ok');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showFeedback('❌ Oops! Something went wrong. Please try again or call us directly at +256 760478737.', 'error');
+        })
+        .finally(() => {
+            // Reset button state
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            // Clear feedback after 5 seconds on success
+            setTimeout(function() {
+                const currentFeedback = document.getElementById('formFeedback');
+                if (currentFeedback && currentFeedback.classList.contains('success')) {
+                    currentFeedback.innerHTML = '';
+                    currentFeedback.className = 'form-feedback';
+                }
+            }, 5000);
+        });
+    };
+    
+    // Store the handler and add event listener
+    form._submitHandler = submitHandler;
+    form.addEventListener('submit', submitHandler);
+}
+
+// Alternative: Traditional form submission (page reloads)
+// Uncomment this version if you prefer page reload instead of AJAX
+/*
+function initContactFormTraditional() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+    
+    // Set the reply-to email dynamically
+    const emailInput = document.getElementById('email');
+    const replytoInput = document.getElementById('replytoEmail');
+    
+    if (emailInput && replytoInput) {
+        emailInput.addEventListener('input', function() {
+            replytoInput.value = this.value;
+        });
+        if (replytoInput) replytoInput.value = emailInput.value;
+    }
+    
+    form.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('.submit-btn');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        // Form will submit naturally to FormSubmit
     });
 }
+*/
+
+// Email validation helper
+function isValidEmail(email) {
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Show feedback message
+function showFeedback(message, type) {
+    var feedbackDiv = document.getElementById('formFeedback');
+    if (!feedbackDiv) return;
+    
+    feedbackDiv.innerHTML = message;
+    feedbackDiv.className = 'form-feedback ' + type;
+    
+    // Auto-hide info messages after 3 seconds
+    if (type === 'info') {
+        setTimeout(function() {
+            if (feedbackDiv.innerHTML === message) {
+                feedbackDiv.innerHTML = '';
+                feedbackDiv.className = 'form-feedback';
+            }
+        }, 3000);
+    }
+}
+
+// FAQ Accordion Functionality
+function initFaqAccordion() {
+    var faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(function(item) {
+        var question = item.querySelector('.faq-question');
+        
+        // Remove existing listener to avoid duplicates
+        question.removeEventListener('click', question._clickHandler);
+        
+        const clickHandler = function() {
+            item.classList.toggle('active');
+        };
+        
+        question._clickHandler = clickHandler;
+        question.addEventListener('click', clickHandler);
+    });
+}
+
+// Smooth scroll for anchor links
+function initSmoothScroll() {
+    var anchors = document.querySelectorAll('a[href^="#"]');
+    
+    anchors.forEach(function(anchor) {
+        anchor.removeEventListener('click', anchor._scrollHandler);
+        
+        const scrollHandler = function(e) {
+            var targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            var target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        };
+        
+        anchor._scrollHandler = scrollHandler;
+        anchor.addEventListener('click', scrollHandler);
+    });
+}
+
+// Pre-fill form if coming from farm card (from horeb.js)
+function initFarmInterestPrefill() {
+    const selectedFarm = localStorage.getItem('selectedFarm');
+    if (selectedFarm) {
+        const messageBox = document.getElementById('message');
+        const subjectSelect = document.getElementById('subject');
+        const fullNameInput = document.getElementById('fullName');
+        
+        const farmMessages = {
+            'rabbit': "I'm very interested in your Flemish Giant Rabbits. Please send me more information about pricing, availability, and breeding options.\n\nI would like to know:\n- Current prices for breeding stock\n- Availability of weaned rabbits\n- Care and feeding requirements",
+            
+            'poultry': "I'm interested in your Layer Hens. Please share details about pricing, egg production rates, and availability.\n\nI would like to know:\n- Price per hen\n- Expected egg production per week\n- Vaccination status",
+            
+            'pig': "I'm interested in your Large White Pigs. Please share information about pricing, growth rates, and breeding stock availability.\n\nI would like to know:\n- Price for weaners and growers\n- Average daily weight gain\n- Feed conversion ratio",
+            
+            'cattle': "I'm interested in your Ankole and Friesian cattle. Please send me more information about your dairy and beef options.\n\nI would like to know:\n- Available breeds and prices\n- Milk production estimates\n- Health and vaccination records",
+            
+            'goat': "I'm interested in your Boer Goats. Please share pricing and availability information.\n\nI would like to know:\n- Price for breeding stock\n- Weight at maturity\n- Disease resistance information"
+        };
+        
+        const farmSubjects = {
+            'rabbit': 'Livestock Purchase',
+            'poultry': 'Livestock Purchase',
+            'pig': 'Livestock Purchase',
+            'cattle': 'Livestock Purchase',
+            'goat': 'Livestock Purchase'
+        };
+        
+        if (messageBox && farmMessages[selectedFarm]) {
+            messageBox.value = farmMessages[selectedFarm];
+            
+            // Auto-select subject based on farm type
+            if (subjectSelect && farmSubjects[selectedFarm]) {
+                subjectSelect.value = farmSubjects[selectedFarm];
+            }
+            
+            // Highlight the message box to draw attention
+            messageBox.style.borderColor = '#b85c1a';
+            messageBox.style.boxShadow = '0 0 0 3px rgba(184,92,26,0.2)';
+            messageBox.style.transition = 'all 0.3s ease';
+            
+            // Scroll to message box
+            setTimeout(function() {
+                messageBox.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 300);
+            
+            // Remove highlight after 3 seconds
+            setTimeout(function() {
+                messageBox.style.borderColor = '';
+                messageBox.style.boxShadow = '';
+            }, 3000);
+        }
+        
+        // Optional: Pre-fill name if available (you can set this from horeb.js)
+        // Clear the stored farm after using
+        localStorage.removeItem('selectedFarm');
+    }
+}
+
+// Add CSS for info feedback style
+const style = document.createElement('style');
+style.textContent = `
+    .form-feedback.info {
+        color: #b85c1a;
+        background: rgba(184,92,26,0.1);
+        padding: 10px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+    .form-feedback.success {
+        color: #2d6a2b;
+        background: rgba(45,106,43,0.1);
+        padding: 10px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+    .form-feedback.error {
+        color: #d9534f;
+        background: rgba(217,83,79,0.1);
+        padding: 10px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+`;
+document.head.appendChild(style);
