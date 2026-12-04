@@ -28,7 +28,8 @@ function initTheme() {
 // Scroll Reveal Animation
 function initScrollReveal() {
     const revealElements = document.querySelectorAll(
-        '.services-section, .why-choose-section, .testimonials-section, .cta-section'
+        //'.services-section, 
+        '.why-choose-section, .testimonials-section, .cta-section'
     );
     
     const observerOptions = {
