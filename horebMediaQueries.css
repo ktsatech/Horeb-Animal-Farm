@@ -1,0 +1,369 @@
+/* ============================================
+   MOBILE RESPONSIVE FIXES (max-width: 768px)
+   For Horeb Animal Farm - All pages
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+    
+    /* ----- Containers – reduce padding/margin, prevent overflow ----- */
+    .container,
+    .about-container,
+    .contact-container,
+    .exclusive-container,
+    .gallery-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        overflow-x: hidden !important;
+    }
+
+    /* ----- Header & Navbar – reduce vertical space ----- */
+    header {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .navbar {
+        flex-direction: column !important;
+        padding: 0.8rem 0 !important;
+        gap: 0.6rem !important;
+    }
+    .logo h1 {
+        font-size: 1.4rem !important;
+        margin: 0 !important;
+    }
+    .logo p {
+        font-size: 0.65rem !important;
+    }
+    .nav-links {
+        gap: 1rem !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+    .nav-links a {
+        font-size: 0.9rem !important;
+        padding: 0.2rem 0 !important;
+    }
+    .btn-primary,
+    .hero-cta,
+    .cta-btn {
+        padding: 6px 16px !important;
+        font-size: 0.85rem !important;
+    }
+    .theme-btn {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1rem !important;
+    }
+
+    /* ----- Hero section – shrink text & spacing ----- */
+    .hero,
+    .about-hero,
+    .exclusive-hero,
+    .contact-hero {
+        padding: 2rem 0 !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .hero-content h1,
+    .about-hero h1,
+    .exclusive-hero h1,
+    .contact-hero h1 {
+        font-size: 1.8rem !important;
+        line-height: 1.2 !important;
+    }
+    .hero-content p,
+    .about-hero p,
+    .exclusive-hero p,
+    .contact-hero p {
+        font-size: 0.9rem !important;
+        margin-bottom: 1rem !important;
+    }
+    .hero-stats,
+    .hero-stats {
+        gap: 1rem !important;
+        margin-top: 1rem !important;
+        flex-wrap: wrap !important;
+    }
+    .stat-number {
+        font-size: 1.4rem !important;
+    }
+    .hero-image {
+        min-height: 200px !important;
+        border-radius: 24px !important;
+    }
+
+    /* ----- Grids & Cards – full width, less padding ----- */
+    .services-grid,
+    .animals-grid,
+    .exclusive-grid,
+    .gallery-grid,
+    .pricing-grid,
+    .team-grid,
+    .faq-grid,
+    .testimonials-grid,
+    .mv-grid,
+    .why-grid,
+    .farm-cards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+        margin: 1.5rem 0 !important;
+    }
+    .card-border-draw,
+    .service-card,
+    .animal-card,
+    .gallery-item,
+    .pricing-card,
+    .team-card,
+    .mv-card,
+    .why-card,
+    .farm-card {
+        padding: 1.2rem !important;
+    }
+    .card-icon,
+    .service-icon,
+    .animal-icon {
+        font-size: 2rem !important;
+    }
+    .card-border-draw h3,
+    .service-card h3,
+    .animal-card h3,
+    .farm-card h3 {
+        font-size: 1.3rem !important;
+    }
+    
+    /* ----- Form & Two Column Layouts (contact page) ----- */
+    .contact-two-columns,
+    .booking-grid,
+    .story-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+        margin: 1rem !important;
+    }
+    .contact-form-wrapper,
+    .map-wrapper {
+        padding: 1.2rem !important;
+    }
+    .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem !important;
+    }
+    .full-width {
+        grid-column: span 1 !important;
+    }
+    input, select, textarea {
+        padding: 10px 14px !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* ----- Timeline (about page) ----- */
+    .timeline::before {
+        left: 20px !important;
+    }
+    .timeline-item {
+        width: 100% !important;
+        padding-left: 50px !important;
+        padding-right: 0 !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .timeline-item:nth-child(even) {
+        margin-left: 0 !important;
+        padding-left: 50px !important;
+    }
+    .timeline-dot {
+        left: 12px !important;
+        right: auto !important;
+    }
+    .timeline-date {
+        font-size: 0.9rem !important;
+    }
+    .timeline-content {
+        padding: 0.8rem !important;
+    }
+
+    /* ----- FAQ Accordion ----- */
+    .faq-section {
+        padding: 1.2rem !important;
+        margin: 1rem !important;
+    }
+    .faq-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .faq-question {
+        font-size: 0.95rem !important;
+        padding: 0.6rem 0 !important;
+    }
+
+    /* ----- Buttons & CTA ----- */
+    .cta-buttons {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.8rem !important;
+    }
+    .cta-btn,
+    .service-btn,
+    .pricing-btn,
+    .booking-btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+    }
+
+    /* ----- Footer – reduce padding, stack content ----- */
+    footer {
+        padding: 1.2rem !important;
+        margin-top: 2rem !important;
+    }
+    .footer-contact {
+        font-size: 0.7rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.3rem !important;
+    }
+
+    /* ----- Section Titles & Headers ----- */
+    .section-title,
+    .section-header h2 {
+        font-size: 1.6rem !important;
+    }
+    .section-sub,
+    .section-header p {
+        font-size: 0.85rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .section-tag {
+        font-size: 0.7rem !important;
+        padding: 4px 12px !important;
+    }
+
+    /* ----- Prevent horizontal scroll on body ----- */
+    body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+    .contact-page-wrapper,
+    .about-page-wrapper,
+    .exclusive-container,
+    .gallery-container {
+        overflow-x: hidden !important;
+    }
+
+    /* ----- Carousel (home) ----- */
+    .carousel-3d {
+        height: 280px !important;
+    }
+    .carousel-container {
+        width: 220px !important;
+        height: 220px !important;
+    }
+    .carousel-item {
+        width: 200px !important;
+        height: 200px !important;
+    }
+    .carousel-btn {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1rem !important;
+    }
+
+    /* ----- Gallery filters ----- */
+    .filter-bar {
+        gap: 0.6rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    .filter-btn {
+        padding: 6px 14px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* ----- Story image stack (about page) ----- */
+    .image-stack {
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+    .main-image,
+    .overlay-image {
+        position: relative !important;
+        width: 90% !important;
+        height: 200px !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+    }
+
+    /* ----- Back to home link ----- */
+    .back-home-link {
+        padding: 8px 20px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* ----- Floating WhatsApp (if used) ----- */
+    .whatsapp-float {
+        bottom: 15px !important;
+        right: 15px !important;
+    }
+    .whatsapp-float a {
+        padding: 8px 14px !important;
+    }
+    .whatsapp-float a span {
+        display: none !important;
+    }
+    .whatsapp-float a i {
+        font-size: 1.6rem !important;
+    }
+
+    /* ----- Back to top button ----- */
+    .back-to-top {
+        bottom: 15px !important;
+        left: 15px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+}
+
+/* ========== HEADER SHRINK ON SCROLL ========== */
+header {
+    transition: all 0.3s ease;
+}
+
+header.header-scrolled {
+    padding: 0.2rem 0 !important;
+    background: rgba(255, 251, 240, 0.98) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+header.header-scrolled .logo h1 {
+    font-size: 1.3rem !important;
+}
+
+header.header-scrolled .logo p {
+    font-size: 0.6rem !important;
+    opacity: 0.8;
+}
+
+header.header-scrolled .nav-links a {
+    font-size: 0.85rem !important;
+    padding: 0.2rem 0 !important;
+}
+
+header.header-scrolled .btn-primary {
+    padding: 6px 18px !important;
+    font-size: 0.8rem !important;
+}
+
+header.header-scrolled .theme-btn {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.9rem !important;
+}
+
+/* Optional: Footer shrink when near bottom (scrolled to bottom) */
+footer.footer-scrolled {
+    padding: 0.8rem !important;
+}
+
+footer.footer-scrolled .footer-contact {
+    font-size: 0.7rem !important;
+}

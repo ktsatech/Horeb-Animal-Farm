@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Horeb Animal Farm - Nyakabirizi, Bushenyi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="horebMediaQueries.css">
+</head>
+<body>
+    <div class="contact-page-wrapper">
+        <!-- Hero Section -->
+        <div class="contact-hero">
+            <div class="contact-hero-content">
+                <h1> Get in Touch</h1>
+                <p>Visit our farm in Nyakabirizi, Bushenyi — or reach out to us through any channel below</p>
+                <a href="#contact-form-section" class="hero-cta">Send a Message <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-container">
+            <!-- Contact Cards Row -->
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Call Us</h3>
+                    <p>+256 760478737</p>
+                    <p>+256 757959467</p>
+                    <small>Mon-Sat: 7am - 6pm</small>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Email Us</h3>
+                    <p>horeb animal farm </p>
+                    <small>We'll get back to you soon</small>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h3>WhatsApp</h3>
+                    <p>+256 757959467</p>
+                    <p>Click to chat instantly</p>
+                    <a href="https://wa.me/256757959467" target="_blank" class="whatsapp-link">Chat Now <i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Two Column Section: Form + Map -->
+            <div class="contact-two-columns" id="contact-form-section">
+                <!-- Contact Form with FormSubmit integration -->
+                <div class="contact-form-wrapper">
+                    <div class="form-header">
+                        <h2><i class="fas fa-paper-plane"></i> Send us a Message</h2>
+                        <p>We'd love to hear from you — whether it's a visit request, livestock inquiry or any farm related idea</p>
+                    </div>
+                    
+                    <!-- FormSubmit.co Integration -->
+                    <form id="contactForm" class="contact-form" action="https://formsubmit.co/horebanimalfarm@gmail.com" method="POST">
+                        <!-- FormSubmit required fields -->
+                        <input type="hidden" name="_subject" value="📬 New Inquiry from Horeb Farm Website">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_replyto" id="replytoEmail">
+                        <input type="hidden" name="_next" value="https://horebanimalfarm@gmail.com/success.html">
+                        
+                        <!-- Honeypot to prevent spam -->
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name *</label>
+                                <input type="text" name="name" id="fullName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email Address *</label>
+                                <input type="email" name="email" id="email" placeholder="yourname@gmail.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" name="phone" id="phone" placeholder="+256 7XX XXX XXX">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-tag"></i> Subject *</label>
+                                <select name="subject" id="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="Farm Visit / Tour">🌾 Farm Visit / Tour</option>
+                                    <option value="Livestock Purchase">🐄 Livestock Purchase</option>
+                                    <option value="buy eggss">🥚 Buy Eggs</option>
+                                    <option value="Exclusive Training">📚 Exclusive Training</option>
+                                    <option value="Partnership / Investment">🤝 Partnership / Investment</option>
+                                    <option value="Other Inquiry">❓ Other Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="spamtrap">
+                            <input type="text" name="captcha" value="false" style="display: none;" tabindex="-1" autocomplete="off">                            
+                        </div>
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-comment-dots"></i> Your Message *</label>
+                            <textarea name="message" id="message" rows="5" placeholder="Tell us about your inquiry, preferred visit date, or specific animal interests..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="submit-btn" id="submitBtn">
+                                <span>Send Message</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                        <div id="formFeedback" class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- Google Map + Location Info -->
+                <div class="map-wrapper">
+                    <div class="map-header">
+                        <h2><i class="fas fa-map-marker-alt"></i> Find Us</h2>
+                        <p>Nyakabirizi, Bushenyi — Western Uganda</p>
+                    </div>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.5!2d30.183642!3d-0.537123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19d3e5a5b5b5b5b5%3A0x5b5b5b5b5b5b5b5b!2sBushenyi!5e0!3m2!1sen!2sug!4v1700000000000!5m2!1sen!2sug" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="location-details">
+                        <div class="location-item">
+                            <i class="fas fa-location-dot"></i>
+                            <div>
+                                <strong>Exact Location</strong>
+                                <p>Nyakabirizi, 400m off Mbarara-Kasese road, Bushenyi District, Uganda</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Farm Hours</strong>
+                                <p>Monday - Saturday: 8:00 AM - 6:00 PM<br>Sunday: By appointment only</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="social-section">
+                <h3>Follow Our Farm Journey</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+                    <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#" class="social-link twitter"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i> YouTube</a>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="faq-section">
+                <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do I need to book before visiting?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, we recommend booking at least 2 days in advance so we can arrange a guided tour and ensure availability.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you have any startup ideas?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! We offer Flemish Giant rabbits, Large White pigs, Layer hens and a perfect guide to all young and big farm guidance.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I visit with my family/children?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Absolutely! Horeb Farm is family-friendly. Children can enjoy feeding the rabbits and learning about farm animals.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you deliver meat/eggs to Bushenyi town?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Currently, we don't do deliveries but we hope to start that soon. Thank you for your understanding.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Home Link -->
+        <div class="back-home">
+            <a href="horeb.html" class="back-home-link">
+                <i class="fas fa-home"></i> Back to Homepage
+            </a>
+        </div>
+
+        <footer class="contact-footer">
+            <p>© 2025 Horeb Animal Farm — Nyakabirizi, Bushenyi. Elevating Farming Knowledge</p>
+        </footer>
+    </div>
+
+    <script src="contact.js"></script>
+</body>
+</html>

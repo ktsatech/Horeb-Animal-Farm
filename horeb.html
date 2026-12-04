@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Horeb Animal Farm | Nyakabirizi, Bushenyi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="horeb.css">
+    <link rel="stylesheet" href="horebMediaQueries.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>🌾 Horeb Animal Farm</h1>
+                <p>Nyakabirizi, Bushenyi • Uganda</p>
+            </div>
+            <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            <ul class="nav-links">
+                <!-- Fixed: correct filenames and removed data-page attributes -->
+                <li><a href="horeb.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="exclusive.html">Exclusive Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="btn-primary">🐓 Book a Visit</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero section (static, not injected) -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Pure heritage from <span class="hero-highlight">Nyakabirizi</span> — Horeb Animal Farm</h1>
+                <p>Premium livestock, ethical breeding, and farm-fresh products in the heart of Bushenyi.</p>
+                <a href="contact.html" class="btn-primary">🐄 Plan your visit →</a>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number">300+</div><span>Animals</span></div>
+                    <div class="stat"><div class="stat-number">12+</div><span>Years</span></div>
+                    <div class="stat"><div class="stat-number">100%</div><span>Local</span></div>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Our Specialized Farms</h2>
+        <div class="section-sub">Click any card to explore – tap the animal name to feel its presence!</div>
+        <div class="farm-cards-grid" id="farmCardsGrid"></div>
+
+        <h2 class="section-title">Farm highlight</h2>
+        <div class="carousel-3d" id="carousel3d">
+            <div class="carousel-container" id="carouselContainer"></div>
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Horeb Animal Farm — Nyakabirizi, Bushenyi. Ethical farming, pure heart.</p>
+        <div class="footer-contact">
+            <i class="fas fa-phone-alt"></i> +256760478737 &nbsp;|&nbsp;
+            <i class="fas fa-envelope"></i> horebanimal@gmail.com &nbsp;|&nbsp;
+            <i class="fas fa-map-marker-alt"></i> Mbarara - Ishaka Rd, Nyakabirizi
+        </div>
+    </div>
+</footer>
+
+<script src="horeb.js"></script>
+</body>
+</html>
