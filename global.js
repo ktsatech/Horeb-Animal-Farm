@@ -66,7 +66,8 @@ function highlightActiveNavItem(pageName) {
     });
 }
 
-function initHeaderScroll() {
+
+/*function initHeaderScroll() {
     const header = document.querySelector('header');
     if (!header) return;
 
@@ -78,6 +79,27 @@ function initHeaderScroll() {
         } else {
             header.classList.remove('shrunk');
         }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+}
+*/
+
+function initHeaderScroll() {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    const handleScroll = () => {
+        const shrinkAt = window.innerHeight * 0.6;
+        const growAt = shrinkAt - 200;
+
+        if (window.scrollY >= shrinkAt) {
+            header.classList.add('shrunk');
+        } else if (window.scrollY < growAt) {
+            header.classList.remove('shrunk');
+        }
+        // Between the two points, leave the header as it is
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
