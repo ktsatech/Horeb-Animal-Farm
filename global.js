@@ -66,26 +66,6 @@ function highlightActiveNavItem(pageName) {
     });
 }
 
-
-/*function initHeaderScroll() {
-    const header = document.querySelector('header');
-    if (!header) return;
-
-    const handleScroll = () => {
-        // Threshold is 60% of viewport height
-        const threshold = window.innerHeight * 0.6;
-        if (window.scrollY >= threshold) {
-            header.classList.add('shrunk');
-        } else {
-            header.classList.remove('shrunk');
-        }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-}
-*/
-
 function initHeaderScroll() {
     const header = document.querySelector('header');
     if (!header) return;
@@ -105,5 +85,3 @@ function initHeaderScroll() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 }
-
-//test 

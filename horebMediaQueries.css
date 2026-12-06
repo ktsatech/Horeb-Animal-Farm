@@ -367,3 +367,51 @@ footer.footer-scrolled {
 footer.footer-scrolled .footer-contact {
     font-size: 0.7rem !important;
 }
+
+/* ============================================
+   HEADER SHRINK ON SCROLL (phones)
+   Applied when mediaQueries.js adds .header-scrolled
+   ============================================ */
+@media screen and (max-width: 768px) {
+    header,
+    header .navbar,
+    header .logo h1,
+    header .logo p,
+    header .nav-links,
+    header .nav-links a,
+    header .theme-btn,
+    header .btn-primary {
+        transition: all 0.3s ease !important;
+    }
+
+    header.header-scrolled .navbar {
+        padding: 0.35rem 0 !important;
+        gap: 0.25rem !important;
+    }
+
+    header.header-scrolled .logo h1 {
+        font-size: 1.05rem !important;
+    }
+
+    header.header-scrolled .logo p {
+        display: none !important;
+    }
+
+    header.header-scrolled .nav-links {
+        gap: 0.6rem !important;
+    }
+
+    header.header-scrolled .nav-links a {
+        font-size: 0.78rem !important;
+    }
+
+    header.header-scrolled .btn-primary {
+        display: none !important;
+    }
+
+    header.header-scrolled .theme-btn {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.85rem !important;
+    }
+}
