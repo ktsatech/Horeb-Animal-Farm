@@ -7,9 +7,9 @@ function initHeaderShrink() {
     let ticking = false;
     
     function checkScroll() {
-        if (window.scrollY > 50) {
+        if (window.scrollY > 120) {
             header.classList.add('header-scrolled');
-        } else {
+        } else if (window.scrollY < 20) {
             header.classList.remove('header-scrolled');
         }
         ticking = false;
