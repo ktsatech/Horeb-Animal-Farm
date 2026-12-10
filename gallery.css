@@ -21,12 +21,19 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding: 2rem 1.5rem;
 }
 
 .gallery-container {
     max-width: 1400px;
     margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Dark mode: use the colours defined in global.css */
+body.dark {
+    --bg: var(--bg-primary);
+    --text: var(--text-primary);
+    --text-light: var(--text-secondary);
 }
 
 /* Header */
@@ -220,7 +227,7 @@ body {
 
 /* Responsive */
 @media (max-width: 700px) {
-    body { padding: 1rem; }
+    .gallery-container { padding: 1rem; }
     .gallery-header h1 { font-size: 2rem; }
     .filter-btn { padding: 6px 18px; font-size: 0.9rem; }
 }
