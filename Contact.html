@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | Horeb Animal Farm - Nyakabirizi, Bushenyi</title>
@@ -8,8 +8,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="contact.css">
     <link rel="stylesheet" href="horebMediaQueries.css">
-</head>
-<body>
+  </head>
+  
+  <body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>🌾 Horeb Animal Farm</h1>
+                    <p>Nyakabirizi, Bushenyi • Uganda</p>
+                </div>
+                <button id="themeToggle" class="theme-btn" aria-label="Dark/Light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="horeb.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="exclusive.html">Exclusive Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-primary">🐓 Book a Visit</a>
+            </div>
+        </div>
+    </header>
+
+  
     <div class="contact-page-wrapper">
         <!-- Hero Section -->
         <div class="contact-hero">
@@ -217,5 +241,7 @@
     </div>
 
     <script src="contact.js"></script>
-</body>
+    <script src="mediaQueries.js"></script>
+    <script src="global.js"></script>
+  </body>
 </html>
