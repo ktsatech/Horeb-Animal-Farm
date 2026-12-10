@@ -6,8 +6,9 @@
     <title>Contact Us | Horeb Animal Farm - Nyakabirizi, Bushenyi</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="contact.css">
-    <link rel="stylesheet" href="horebMediaQueries.css">
+    <link rel="stylesheet" href="mediaqueries.css">
   </head>
   
   <body>
@@ -15,20 +16,22 @@
         <div class="container">
             <div class="navbar">
                 <div class="logo">
-                    <h1>🌾 Horeb Animal Farm</h1>
+                    <p class="site-brand">🌾 Horeb Animal Farm</p>
                     <p>Nyakabirizi, Bushenyi • Uganda</p>
                 </div>
-                <button id="themeToggle" class="theme-btn" aria-label="Dark/Light mode">
-                    <i class="fas fa-moon"></i>
-                </button>
                 <ul class="nav-links">
-                    <li><a href="horeb.html">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="about.html">About</a></li>
                     <li><a href="exclusive.html">Exclusive Services</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
-                <a href="contact.html" class="btn-primary">🐓 Book a Visit</a>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="contact.html" class="btn-primary"><i class="fas fa-calendar-check"></i> Book a Visit</a>
+                </div>
             </div>
         </div>
     </header>
@@ -241,7 +244,6 @@
     </div>
 
     <script src="contact.js"></script>
-    <script src="mediaQueries.js"></script>
-    <script src="global.js"></script>
+    <script type="module" src="./global.js"></script>
   </body>
 </html>
