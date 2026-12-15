@@ -1,81 +1,81 @@
 {
   "images": [
     {
-      "url": "images/rabbit-01.jpg",
+      "url": "rabbit-01.jpg",
       "title": "Young rabbits in the hutch",
-      "description": "A group of young white rabbits sharing a wooden hutch with fresh greens.",
+      "description": "The little rabbts from the Flemish Giant Ffamily on Day 3 out of the kindling box.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-02.jpg",
+      "url": "rabbit-02.jpg",
       "title": "Rabbits resting in their hutch",
-      "description": "White rabbits resting in a roomy wooden hutch with a water dish.",
+      "description": "White rabbits resting in a roomy wooden hutch with.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-03.jpg",
-      "title": "Young rabbits at the water dish",
+      "url": "rabbit-03.jpg",
+      "title": "Young rabbits(kits) at the water dish",
       "description": "Growing rabbits gathered around the water dish in their wire-mesh hutch.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-04.jpg",
-      "title": "Litter of young rabbits",
+      "url": "rabbit-04.jpg",
+      "title": "The rabbits",
       "description": "A litter of young rabbits next to a large white rabbit.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-05.jpg",
-      "title": "Doe with her young ones",
+      "url": "rabbit-05.jpg",
+      "title": "One of the great Flemish Doe with her young ones",
       "description": "A large white rabbit with her young rabbits in a clean hutch.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-06.jpg",
+      "url": "rabbit-06.jpg",
       "title": "Rabbits in a spacious hutch",
       "description": "Healthy white rabbits in a spacious wooden hutch with wire-mesh fronts.",
       "category": "rabbit"
     },
     {
-      "url": "images/rabbit-07.jpg",
+      "url": "rabbit-07.jpg",
       "title": "Rabbit eating fresh greens",
       "description": "A black and white rabbit feeding on freshly cut greens.",
       "category": "rabbit"
     },
     {
-      "url": "images/pig-01.jpg",
-      "title": "Young pigs playing in the pen",
+      "url": "pig-01.jpg",
+      "title": "Young pigs playing in the sty",
       "description": "Two young Large White pigs nosing at each other on fresh wood-shaving bedding.",
       "category": "pig"
     },
     {
-      "url": "images/pig-02.jpg",
-      "title": "Weaners in a clean pen",
-      "description": "A group of young pigs resting and moving on dry wood-shaving bedding inside a log-walled pen.",
+      "url": "pig-02.jpg",
+      "title": "Weaners in a clean sty",
+      "description": "Piglets",
       "category": "pig"
     },
     {
-      "url": "images/pig-03.jpg",
-      "title": "Piglets exploring the pen",
-      "description": "Healthy pink piglets exploring the pen floor, bedded with wood shavings.",
+      "url": "pig-03.jpg",
+      "title": "Piglets exploring the sty",
+      "description": "Healthy brown piglets exploring the sty floor",
       "category": "pig"
     },
     {
-      "url": "images/pig-04.jpg",
+      "url": "pig-04.jpg",
       "title": "Growing pigs at feeding time",
-      "description": "Growing pigs gathered near the feeding stone in their pen.",
+      "description": "Growing pigs gathered near the feeding trough in their sty.",
       "category": "pig"
     },
     {
-      "url": "images/pig-05.jpg",
+      "url": "pig-05.jpg",
       "title": "Pigs sharing the pen",
-      "description": "Young pigs of different sizes sharing the same clean pen.",
+      "description": "Young pigs of different sizes sharing the same clean sty.",
       "category": "pig"
     },
     {
-      "url": "images/pig-06.jpg",
+      "url": "pig-06.jpg",
       "title": "Large White pig at the trough",
-      "description": "A Large White pig leaning over the feeding trough, seen from above.",
+      "description": "A Large White pig seen from above.",
       "category": "pig"
     }
   ]
