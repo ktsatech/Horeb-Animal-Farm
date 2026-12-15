@@ -1,37 +1,79 @@
 {
   "images": [
     {
-      "url": "pig-01.jpg",
+      "url": "images/rabbit-01.jpg",
+      "title": "Young rabbits in the hutch",
+      "description": "A group of young white rabbits sharing a wooden hutch with fresh greens.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-02.jpg",
+      "title": "Rabbits resting in their hutch",
+      "description": "White rabbits resting in a roomy wooden hutch with a water dish.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-03.jpg",
+      "title": "Young rabbits at the water dish",
+      "description": "Growing rabbits gathered around the water dish in their wire-mesh hutch.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-04.jpg",
+      "title": "Litter of young rabbits",
+      "description": "A litter of young rabbits next to a large white rabbit.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-05.jpg",
+      "title": "Doe with her young ones",
+      "description": "A large white rabbit with her young rabbits in a clean hutch.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-06.jpg",
+      "title": "Rabbits in a spacious hutch",
+      "description": "Healthy white rabbits in a spacious wooden hutch with wire-mesh fronts.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/rabbit-07.jpg",
+      "title": "Rabbit eating fresh greens",
+      "description": "A black and white rabbit feeding on freshly cut greens.",
+      "category": "rabbit"
+    },
+    {
+      "url": "images/pig-01.jpg",
       "title": "Young pigs playing in the pen",
       "description": "Two young Large White pigs nosing at each other on fresh wood-shaving bedding.",
       "category": "pig"
     },
     {
-      "url": "pig-02.jpg",
+      "url": "images/pig-02.jpg",
       "title": "Weaners in a clean pen",
       "description": "A group of young pigs resting and moving on dry wood-shaving bedding inside a log-walled pen.",
       "category": "pig"
     },
     {
-      "url": "pig-03.jpg",
+      "url": "images/pig-03.jpg",
       "title": "Piglets exploring the pen",
       "description": "Healthy pink piglets exploring the pen floor, bedded with wood shavings.",
       "category": "pig"
     },
     {
-      "url": "pig-04.jpg",
+      "url": "images/pig-04.jpg",
       "title": "Growing pigs at feeding time",
       "description": "Growing pigs gathered near the feeding stone in their pen.",
       "category": "pig"
     },
     {
-      "url": "pig-05.jpg",
+      "url": "images/pig-05.jpg",
       "title": "Pigs sharing the pen",
       "description": "Young pigs of different sizes sharing the same clean pen.",
       "category": "pig"
     },
     {
-      "url": "pig-06.jpg",
+      "url": "images/pig-06.jpg",
       "title": "Large White pig at the trough",
       "description": "A Large White pig leaning over the feeding trough, seen from above.",
       "category": "pig"
